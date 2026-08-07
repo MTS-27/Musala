@@ -10,6 +10,7 @@ import {
 import { PrayerTimesData } from '@/components/PrayerTimesCard';
 import { Notice } from '@/components/Noticeboard';
 import { MediaData } from '@/components/MediaSection';
+import { formatVideoUrl } from '@/lib/mediaUtils';
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -990,7 +991,7 @@ export default function AdminDashboard() {
                       Video / Embed URL
                     </label>
                     <input
-                      type="url"
+                      type="text"
                       required
                       value={mediaForm.video_url}
                       onChange={(e) => setMediaForm({ ...mediaForm, video_url: e.target.value })}
@@ -1006,11 +1007,15 @@ export default function AdminDashboard() {
                     <div className="p-4 rounded-2xl bg-slate-950 border border-emerald-900/60">
                       <p className="text-xs font-bold text-amber-400 mb-3">Video Preview:</p>
                       <div className="relative aspect-video rounded-xl overflow-hidden bg-black max-w-lg">
-                        {mediaForm.video_url.endsWith('.mp4') || mediaForm.video_url.endsWith('.webm') ? (
-                          <video src={mediaForm.video_url} controls className="w-full h-full" />
-                        ) : (
-                          <iframe src={mediaForm.video_url} className="w-full h-full" allowFullScreen></iframe>
-                        )}
+                        {(() => {
+                          const previewUrl = formatVideoUrl(mediaForm.video_url);
+                          const isDirect = previewUrl.endsWith('.mp4') || previewUrl.endsWith('.webm') || previewUrl.endsWith('.mov') || previewUrl.startsWith('/uploads/') || previewUrl.startsWith('/api/uploads/');
+                          return isDirect ? (
+                            <video src={previewUrl} controls className="w-full h-full" />
+                          ) : (
+                            <iframe src={previewUrl} className="w-full h-full" allowFullScreen></iframe>
+                          );
+                        })()}
                       </div>
                     </div>
                   )}

@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import db, { initDb } from '@/lib/db';
 import { verifySession } from '@/lib/auth';
 
+import { formatVideoUrl } from '@/lib/mediaUtils';
+
 export async function GET() {
   initDb();
   try {
@@ -39,21 +41,7 @@ export async function PUT(request: Request) {
     }
 
     // Auto-convert shareable video links to embeddable/direct URLs
-    let formattedUrl = video_url.trim();
-    if (!is_uploaded_file) {
-      if (formattedUrl.includes('youtube.com/watch?v=')) {
-        const videoId = formattedUrl.split('v=')[1]?.split('&')[0];
-        if (videoId) formattedUrl = `https://www.youtube.com/embed/${videoId}`;
-      } else if (formattedUrl.includes('youtu.be/')) {
-        const videoId = formattedUrl.split('youtu.be/')[1]?.split('?')[0];
-        if (videoId) formattedUrl = `https://www.youtube.com/embed/${videoId}`;
-      } else if (formattedUrl.includes('drive.google.com/file/d/')) {
-        const fileId = formattedUrl.split('/file/d/')[1]?.split('/')[0];
-        if (fileId) formattedUrl = `https://drive.google.com/file/d/${fileId}/preview`;
-      } else if (formattedUrl.includes('dropbox.com')) {
-        formattedUrl = formattedUrl.replace('dl=0', 'raw=1');
-      }
-    }
+    const formattedUrl = is_uploaded_file ? video_url.trim() : formatVideoUrl(video_url);
 
     const count = (db.prepare('SELECT COUNT(*) as c FROM media').get() as { c: number }).c;
 

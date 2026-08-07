@@ -1,0 +1,48 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen flex flex-col;
+  }
+}
+
+.sacred-gradient-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(6, 78, 59, 0.45) 0%, rgba(10, 18, 16, 0.95) 75%);
+}
+
+.glass-panel {
+  background: rgba(18, 30, 26, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 119, 6, 0.15);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(6, 78, 59, 0.5);
+  transform: translateY(-2px);
+}
+
+.arabic-font {
+  font-family: 'Amiri', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1210;
+}
+::-webkit-scrollbar-thumb {
+  background: #064e3b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d97706;
+}
